@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Portafolio</title>
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Aplica el tema antes de pintar para evitar parpadeo -->
+  <script>
+    (function () {
+      try {
+        var guardado = localStorage.getItem("tema");
+        var preferido = window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+        document.documentElement.setAttribute("data-tema", guardado || preferido);
+      } catch (e) {
+        document.documentElement.setAttribute("data-tema", window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <div class="pagina">
+    <header class="cabecera" id="cabecera">
+      <button class="boton-tema" id="boton-tema" type="button" aria-label="Cambiar a modo oscuro"></button>
+      <div id="contenido-cabecera"></div>
+    </header>
+
+    <main id="contenido" class="contenido" tabindex="-1">
+      <section class="seccion-enlaces" id="seccion-enlaces" aria-label="Enlaces"></section>
+      <div id="secciones"></div>
+    </main>
+
+    <footer class="pie" id="pie"></footer>
+  </div>
+
+  <noscript>
+    <p class="aviso-sin-js">Esta página necesita JavaScript para mostrar el contenido.</p>
+  </noscript>
+
+  <script src="datos.js"></script>
+  <script src="iconos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

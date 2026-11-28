@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validar datos.js al guardar",
+      "description": "Cuando el agente modifica datos.js, comprueba que respete el contrato de datos.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[/\\\\])datos\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "Se acaba de guardar datos.js. Revisa que respete el contrato de .kiro/steering/contrato-datos.md: sintaxis JavaScript válida (comas, comillas rectas, corchetes), fechas en formato AAAA-MM, fin en null o AAAA-MM, URLs que empiecen con https://, http:// o mailto:, campos obligatorios persona.nombre y persona.titulo, y que no queden datos de la persona ficticia de datos.ejemplo.js por error. Si hay problemas, lístalos en español con su ubicación (por ejemplo academico[0].inicio) y cómo corregirlos. Si todo está bien, responde solo: datos.js correcto. No modifiques el archivo salvo que te lo pidan."
+      }
+    },
+    {
+      "name": "Revisar seguridad y dependencias en app.js e iconos.js",
+      "description": "Cuando el agente modifica app.js o iconos.js, comprueba las reglas de seguridad y de cero dependencias.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[/\\\\])(app|iconos)\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "Se acaba de guardar un archivo JavaScript del portafolio. Revisa que cumpla las reglas de AGENTS.md: sin innerHTML con datos de DATOS (usar createElement y textContent), sin eval, new Function ni atributos de evento en línea, sin fetch, import ni export, sin referencias a recursos externos, localStorage siempre dentro de try/catch, URLs validadas con esUrlSegura antes de usarlas en href, y nombres de variables, funciones y comentarios en español. Si encuentras incumplimientos, corrígelos y explica brevemente qué cambiaste. Si todo está bien, responde solo: JavaScript conforme."
+      }
+    }
+  ]
+}
