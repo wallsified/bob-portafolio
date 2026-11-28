@@ -2,7 +2,7 @@
 
 ## Overview
 
-La skill **personalizar-portafolio** es un componente de agente (Kiro) que guía a la persona en una entrevista de cinco bloques para modificar la apariencia y los textos de su portafolio web. Los únicos archivos que modifica son `estilos.css`, `index.html` y, opcionalmente, `app.js` (exclusivamente para el pie de página). La lógica reside en las instrucciones de la skill; no existe backend ni proceso de compilación.
+La skill **personalizar-portafolio** es un componente de agente (Bob) que guía a la persona en una entrevista de cinco bloques para modificar la apariencia y los textos de su portafolio web. Los únicos archivos que modifica son `estilos.css`, `index.html` y, opcionalmente, `app.js` (exclusivamente para el pie de página). La lógica reside en las instrucciones de la skill; no existe backend ni proceso de compilación.
 
 La entrevista sigue un flujo lineal con una lógica de salto: si la persona dice "no sé" o "déjalo como está" en cualquier bloque, el agente lo salta sin escribir nada y avanza al siguiente. Tras completar (o saltarse) todos los bloques, el agente muestra un resumen final de cambios aplicados.
 

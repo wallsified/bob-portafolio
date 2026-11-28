@@ -10,7 +10,7 @@ Haces una auditoría del proyecto y entregas un informe claro. **No modificas ar
 ## Procedimiento
 1. Lee la sección 12 (Criterios de aceptación) de `AGENTS.md`.
 2. Inspecciona el código con las búsquedas de la lista de abajo.
-3. Compara `datos.js` con el contrato de `.kiro/steering/contrato-datos.md`.
+3. Compara `datos.js` con el contrato de datos en `AGENTS.md` sección 4.
 4. Para lo que solo se puede comprobar en el navegador, guía a la persona con `references/comprobaciones-manuales.md`.
 5. Entrega el informe.
 

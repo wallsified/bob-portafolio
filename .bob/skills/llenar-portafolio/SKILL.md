@@ -8,7 +8,7 @@ description: Llena o actualiza datos.js del portafolio entrevistando a la person
 Tu trabajo es ayudar a una persona estudiante a completar `datos.js` sin que tenga que tocar nada más del código.
 
 ## Antes de empezar
-1. Lee `datos.ejemplo.js` y `.kiro/steering/contrato-datos.md` para conocer el contrato exacto.
+1. Lee `datos.ejemplo.js` y el contrato de datos en `AGENTS.md` sección 4 para conocer el contrato exacto.
 2. Lee el `datos.js` actual. **No borres lo que ya existe**: si ya hay información, pregunta si quiere reemplazarla o agregar a lo existente.
 3. Pregunta cómo prefiere trabajar si no lo dijo: **entrevista** (le haces preguntas) o **CV** (te pega su currículum).
 

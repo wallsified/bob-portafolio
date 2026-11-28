@@ -2,7 +2,7 @@
 
 ## Overview
 
-El Auditor es un componente de agente (Kiro) que revisa el portafolio web estático contra los criterios de aceptación definidos en la sección 12 de `AGENTS.md`. Realiza un análisis estático de los archivos del proyecto — `index.html`, `app.js`, `iconos.js`, `estilos.css` y `datos.js` — sin modificar ninguno de ellos.
+El Auditor es un componente de agente (Bob) que revisa el portafolio web estático contra los criterios de aceptación definidos en la sección 12 de `AGENTS.md`. Realiza un análisis estático de los archivos del proyecto — `index.html`, `app.js`, `iconos.js`, `estilos.css` y `datos.js` — sin modificar ninguno de ellos.
 
 La salida final es una tabla markdown en español con columnas **Criterio / Estado / Detalle**, donde Estado puede ser `Cumple`, `Falla` o `No verificado`. Las verificaciones que solo pueden hacerse en el navegador se delegan al usuario con instrucciones paso a paso.
 

@@ -293,6 +293,7 @@
 
   function construirSeccionLista(tituloTexto, elementos, constructor, esLineaTiempo) {
     const detalles = crearElemento("details", "tarjeta-seccion");
+    detalles.open = true;
     const resumen = crearElemento("summary", "tarjeta-resumen");
     const titulo = crearElemento("h2", "tarjeta-titulo");
     titulo.textContent = tituloTexto;

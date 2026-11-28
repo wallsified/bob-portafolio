@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implementar la skill `llenar-portafolio` como un archivo de instrucciones de agente en JavaScript. La skill guía al agente Kiro para completar `datos.js` en modo entrevista o modo CV. La lógica reside en las instrucciones de la skill y en funciones auxiliares JavaScript puras que el agente usa para validar, normalizar y serializar datos antes de escribir `datos.js`.
+Implementar la skill `llenar-portafolio` como un archivo de instrucciones de agente en JavaScript. La skill guía al agente Bob para completar `datos.js` en modo entrevista o modo CV. La lógica reside en las instrucciones de la skill y en funciones auxiliares JavaScript puras que el agente usa para validar, normalizar y serializar datos antes de escribir `datos.js`.
 
 ## Tasks
 
@@ -125,7 +125,7 @@ Implementar la skill `llenar-portafolio` como un archivo de instrucciones de age
     - Escenario 4: modo CV sin campos obligatorios → el agente los solicita
     - _Requisitos: 2.1–2.7, 3.1–3.5, 8.1_
 
-- [ ] 9. Crear la skill de Kiro (`.kiro/skills/llenar-portafolio.md`)
+- [ ] 9. Crear la skill de Bob (`.bob/skills/llenar-portafolio/SKILL.md`)
   - Escribir el archivo de instrucciones de la skill con:
     - Descripción del trigger y el contexto esperado
     - Instrucciones para leer `datos.js` y `datos.ejemplo.js` al inicio
@@ -147,7 +147,7 @@ Implementar la skill `llenar-portafolio` como un archivo de instrucciones de age
 - Las pruebas de propiedad usan **fast-check** (JavaScript) para generar entradas aleatorias (mínimo 100 iteraciones).
 - Las pruebas unitarias validan ejemplos concretos y casos borde específicos.
 - El lenguaje de implementación es **JavaScript** (vanilla, sin framework).
-- Toda la lógica del agente se concentra en la skill (`.kiro/skills/`); los módulos `src/` son funciones puras que el agente invoca.
+- Toda la lógica del agente se concentra en la skill (`.bob/skills/`); los módulos `src/` son funciones puras que el agente invoca.
 
 ## Task Dependency Graph
 

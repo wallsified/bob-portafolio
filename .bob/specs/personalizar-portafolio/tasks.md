@@ -155,7 +155,7 @@ Implementar la skill `personalizar-portafolio` como módulo TypeScript puro (sin
     - Casos: 0 cambios → mensaje mínimo; cambios en 3 bloques → 3 puntos; incluye los tres recordatorios
     - _Requisitos: 9.1, 9.2, 9.3, 9.4_
 
-- [ ] 11. Implementar el orquestador de la skill (`src/skill.ts` / `.kiro/skills/personalizar-portafolio/SKILL.md`)
+- [ ] 11. Implementar el orquestador de la skill (`src/skill.ts` / `.bob/skills/personalizar-portafolio/SKILL.md`)
   - [ ] 11.1 Escribir las instrucciones de la skill actualizando el `SKILL.md` existente
     - Instrucciones de lectura inicial (`AGENTS.md`, `estilos.css`, `index.html`) y del aviso de alcance en una frase
     - Instrucciones del flujo por bloques con las reglas de la entrevista (máx. 2 preguntas, valor actual primero, aplicar inmediatamente, abstención salta)

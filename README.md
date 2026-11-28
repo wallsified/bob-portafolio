@@ -1,8 +1,10 @@
-# Portafolio universitario - AWS re:invent Watch Party @ Playa Vicente
+# Portafolio universitario - Aprende a crear con IBM Bob
 
 Plantilla de portafolio web personal con estilo tipo Linktree, pensada para estudiantes universitarios. Está hecha con HTML, CSS y JavaScript puro: **no necesita instalar nada ni conexión a internet**.
 
 Solo tienes que llenar **un archivo** (`datos.js`) y la página se arma sola.
+
+Para conocer como empezar a crear con IBM Bob utilizando este repositorio revisa la sección final de este archivo.
 
 ## Cómo usarla (5 pasos)
 
@@ -13,10 +15,10 @@ Solo tienes que llenar **un archivo** (`datos.js`) y la página se arma sola.
 
 ## Modo Agente
 
-Abre una conversación nueva con Kiro en cada caso y prueba con estos mensajes: 
-- _"Ayudame a crear mi portafolio. Lee AGENTS.md primero"_. Esto hará que Kiro lea las reglas preconfiguradas y se guiará para hacerlo desde este punto. 
-- _"Quiero llenar mi portafolio"_ o "_/llenar-portafolio_. Esto activará una _skill_ de Kiro para que el agente te entreviste y puedas llenar el repositorio.
-- _"Quiero personalizar mi portafolio"_ o "_/personalizar-portafolio_. Esto hará que Kiro te entreviste para conocer como te gustaria cambiar el estilo de tu portafolio.
+Abre una conversación nueva con Bob en cada caso y prueba con estos mensajes:
+- _"Ayudame a crear mi portafolio. Lee AGENTS.md primero"_. Esto hará que Bob lea las reglas preconfiguradas y se guiará para hacerlo desde este punto.
+- _"Quiero llenar mi portafolio"_ o "_/llenar-portafolio_. Esto activará una _skill_ de Bob para que el agente te entreviste y puedas llenar el repositorio.
+- _"Quiero personalizar mi portafolio"_ o "_/personalizar-portafolio_. Esto hará que Bob te entreviste para conocer como te gustaria cambiar el estilo de tu portafolio.
 - _"Revisa mi portafolio"_ o _"/revisar-portafolio"_. Esto activará una _skill_ que comprobará que tu portafolio no tenga errores. 
 
 
@@ -89,8 +91,20 @@ Abre `estilos.css` y modifica la variable `--color-acento` en los dos temas (cla
 ├── estilos.css    # Estilos y temas
 ├── assets/        # Tu foto
 ├── AGENTS.md      # Guía para agentes de código
-└── README.md      # Este archivo
+├── README.md      # Este archivo
+└── .bob/
+    ├── rules-agent/AGENTS.md   # Reglas para el modo Agent de Bob
+    ├── rules-ask/AGENTS.md     # Reglas para el modo Ask de Bob
+    ├── rules-plan/AGENTS.md    # Reglas para el modo Plan de Bob
+    ├── hooks/
+    │   └── revisar-al-guardar.json  # Hook que valida datos.js tras cada escritura
+    ├── skills/
+    │   ├── llenar-portafolio/SKILL.md
+    │   ├── personalizar-portafolio/SKILL.md
+    │   └── revisar-portafolio/SKILL.md
+    └── validar-datos.cjs       # Validador de contrato (Node.js)
 ```
+
 
 ## Publicar tu portafolio
 
@@ -119,3 +133,96 @@ Como es un sitio estático, puedes publicarlo gratis, por ejemplo con **GitHub P
 - Accesible: navegación con teclado, contraste AA y respeto a la preferencia de movimiento reducido.
 
 Si usas un agente de código para modificar la plantilla, pídele que lea primero `AGENTS.md`.
+
+## Cómo está construido el soporte para Bob
+
+Este repositorio es también un ejemplo de cómo aprovechar las tres herramientas principales de configuración de Bob: **rules**, **skills** y **hooks**.
+
+### Rules — instrucciones persistentes por modo
+
+Las rules son archivos `AGENTS.md` dentro de `.bob/rules-<modo>/`. Bob los inyecta automáticamente en el contexto de cada conversación según el modo activo, sin que el usuario tenga que pedirlo.
+
+```
+.bob/
+├── rules-agent/AGENTS.md   ← se activa en modo Agent (escribir/modificar código)
+├── rules-ask/AGENTS.md     ← se activa en modo Ask (preguntas y explicaciones)
+└── rules-plan/AGENTS.md    ← se activa en modo Plan (diseño y arquitectura)
+```
+
+Cada archivo contiene las reglas que son relevantes para ese modo. Por ejemplo:
+
+- **`rules-agent`** documenta los IDs del DOM que `app.js` requiere, el orden obligatorio de los `<script>` y el comando de validación (`node .bob/validar-datos.cjs`).
+- **`rules-ask`** recuerda que no hay `package.json` ni servidor, para que Bob no sugiera instalar dependencias al responder preguntas.
+- **`rules-plan`** lista las restricciones arquitectónicas no negociables (sin módulos ES, sin build step, globales `DATOS` e `ICONOS`) para que cualquier plan sea compatible con el proyecto.
+
+> Para crear tus propias rules, basta con añadir un archivo `AGENTS.md` dentro de `.bob/rules-agent/`, `.bob/rules-ask/` o `.bob/rules-plan/`. Bob lo leerá automáticamente en el modo correspondiente.
+
+---
+
+### Skills — flujos especializados activados por nombre
+
+Una skill es un archivo `SKILL.md` dentro de `.bob/skills/<nombre>/`. Cuando el usuario escribe `/nombre-de-la-skill` o describe una tarea que coincide con la descripción del frontmatter, Bob carga las instrucciones de esa skill y las sigue durante la conversación.
+
+```
+.bob/skills/
+├── llenar-portafolio/SKILL.md        ← entrevista al usuario y escribe datos.js
+├── personalizar-portafolio/SKILL.md  ← modifica colores, anchos y títulos
+└── revisar-portafolio/SKILL.md       ← audita el proyecto y genera un informe
+```
+
+Cada `SKILL.md` tiene un 'frontmatter' con dos campos:
+
+```markdown
+---
+name: nombre-de-la-skill
+description: Cuándo debe activarse esta skill (lo lee Bob para decidir si aplica).
+---
+
+# Instrucciones para Bob...
+```
+
+El campo `description` es el criterio de activación automática: si el usuario pide algo que encaja con esa descripción, Bob activa la skill sin que haya que escribir `/nombre`. Por ejemplo, si el usuario dice "quiero cambiar el color de mi portafolio", Bob activa `personalizar-portafolio` automáticamente.
+
+> Para crear tu propia skill, crea la carpeta `.bob/skills/<nombre>/` y dentro un archivo `SKILL.md` con el frontmatter y las instrucciones. Las instrucciones pueden ser tan simples o detalladas como necesites: desde un párrafo hasta un protocolo paso a paso con diagramas de flujo.
+
+---
+
+### Hooks — comandos automáticos en respuesta a eventos
+
+Un hook es un archivo JSON dentro de `.bob/hooks/` que ejecuta un comando de shell o hace una petición HTTP cada vez que ocurre un evento del ciclo de vida de Bob.
+
+```
+.bob/hooks/
+└── revisar-al-guardar.json
+```
+
+El formato es el siguiente:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|apply_diff|search_and_replace|insert_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .bob/validar-datos.cjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- **`PostToolUse`** es el evento: se dispara después de que Bob usa una herramienta de escritura.
+- **`matcher`** es una expresión regular contra el nombre de la herramienta. Solo se ejecuta el hook cuando coincide.
+- **`type: "command"`** ejecuta el comando en la shell del proyecto. La salida estándar se añade al contexto de Bob para que pueda reaccionar a los resultados.
+
+En este proyecto, el hook ejecuta `node .bob/validar-datos.cjs` cada vez que Bob modifica un archivo. Si `datos.js` tiene errores (fecha mal formada, URL sin protocolo, campo obligatorio ausente), el validador los imprime y Bob los ve de inmediato.
+
+Los eventos disponibles en Bob son: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `PreCompact`, `PostCompact` y `Stop`.
+
+> Para crear tu propio hook, crea un archivo `.json` en `.bob/hooks/` con la estructura de arriba. Puedes tener varios archivos; Bob los carga todos. Usa `type: "http"` si prefieres enviar el evento a un endpoint HTTPS en lugar de ejecutar un comando local.

@@ -4,7 +4,7 @@
 
 La feature **llenar-portafolio** es una skill de agente que permite a un estudiante universitario completar o actualizar `datos.js` sin editar código manualmente. El agente opera en dos modos: **Modo entrevista** (guía a la persona por bloques de preguntas) y **Modo CV** (extrae información de un currículum en texto pegado). En ambos casos el agente aplica el mismo conjunto de validaciones antes de escribir `datos.js`, garantizando que el archivo resultante sea JavaScript sintácticamente válido y conforme al contrato de datos del proyecto.
 
-El agente es Kiro, que ejecuta toda la lógica en conversación. No existe backend, servidor ni proceso de compilación: el único efecto secundario es la escritura del archivo `datos.js` en el sistema de archivos del workspace.
+El agente es Bob, que ejecuta toda la lógica en conversación. No existe backend, servidor ni proceso de compilación: el único efecto secundario es la escritura del archivo `datos.js` en el sistema de archivos del workspace.
 
 ### Restricciones del entorno
 
@@ -233,7 +233,7 @@ serializarDatos(datosValidados):
   lineas = []
   lineas.push("// datos.js — Portafolio personal")
   lineas.push("// Modifica solo este archivo para actualizar tu portafolio.")
-  lineas.push("// Generado por la skill llenar-portafolio de Kiro.")
+  lineas.push("// Generado por la skill llenar-portafolio de Bob.")
   lineas.push("")
   lineas.push("const DATOS = {")
 

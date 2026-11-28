@@ -54,7 +54,7 @@ Este spec define una herramienta de auditoría que revisa el proyecto del portaf
 
 #### Criterios de aceptación
 
-1. WHEN el Auditor ejecuta la revisión, THE Auditor SHALL comparar la estructura de `datos.js` contra el contrato definido en `.kiro/steering/contrato-datos.md`.
+1. WHEN el Auditor ejecuta la revisión, THE Auditor SHALL comparar la estructura de `datos.js` contra el contrato definido en `AGENTS.md` sección 4.
 2. WHEN `datos.js` contiene una clave que no existe en el contrato, THE Auditor SHALL registrar un Hallazgo con la clave y la sección afectada.
 3. WHEN un campo obligatorio del contrato falta en `datos.js`, THE Auditor SHALL registrar un Hallazgo indicando el campo ausente.
 
